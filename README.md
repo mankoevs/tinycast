@@ -42,7 +42,8 @@ Build and run locally on Apple silicon with macOS 15.6 or later and Xcode 26.3:
 
 ```sh
 xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Release \
-  -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData build
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData \
+  SWIFT_COMPILATION_MODE=singlefile build
 open "build/DerivedData/Build/Products/Release/Tinycast Sequoia.app"
 ```
 
