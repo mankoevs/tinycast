@@ -161,7 +161,7 @@ struct ExtensionToastPill: View {
                     startPoint: .leading, endPoint: .trailing),
                 lineWidth: Theme.Size.hairline)
         }
-        .frosted(in: Capsule())
+        .extensionFrosted(in: Capsule(), interactive: true)
         .contentShape(Capsule())
         .onTapGesture(perform: onDismiss)
         .onHover { isHovered in

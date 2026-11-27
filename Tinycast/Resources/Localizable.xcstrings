@@ -24958,6 +24958,58 @@
         }
       }
     },
+    "Apple Intelligence chat requires macOS 26 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Apple Intelligence-Chat erfordert macOS 26 oder neuer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El chat con Apple Intelligence requiere macOS 26 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chat avec Apple Intelligence nécessite macOS 26 ou une version ultérieure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple IntelligenceのチャットにはmacOS 26以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 채팅을 사용하려면 macOS 26 이상이 필요합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O chat com a Apple Intelligence requer o macOS 26 ou posterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для чата с Apple Intelligence нужна macOS 26 или новее."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Apple 智能聊天需要 macOS 26 或更高版本。"
+          }
+        }
+      }
+    },
     "Apple Intelligence could not complete the response." : {
       "localizations" : {
         "de" : {
@@ -76507,6 +76559,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MCP 设置…"
+          }
+        }
+      }
+    },
+    "MCP browser sign-in requires macOS 26 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die MCP-Anmeldung im Browser erfordert macOS 26 oder neuer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El inicio de sesión de MCP en el navegador requiere macOS 26 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion MCP dans le navigateur nécessite macOS 26 ou une version ultérieure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCPのブラウザでのサインインにはmacOS 26以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저에서 MCP에 로그인하려면 macOS 26 이상이 필요합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O início de sessão no MCP pelo navegador requer o macOS 26 ou posterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для входа в MCP через браузер нужна macOS 26 или новее."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在浏览器中登录 MCP 需要 macOS 26 或更高版本。"
           }
         }
       }
@@ -148350,54 +148454,54 @@
         }
       }
     },
-    "iCloud Sync needs a signed release build of Tinycast." : {
+    "iCloud Sync is unavailable in this build." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die iCloud-Synchronisierung erfordert einen signierten Release-Build von Tinycast."
+            "value" : "Die iCloud-Synchronisierung ist in dieser Version nicht verfügbar."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sincronización con iCloud requiere una versión firmada de Tinycast."
+            "value" : "La sincronización con iCloud no está disponible en esta versión."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La synchronisation iCloud nécessite une version signée de Tinycast."
+            "value" : "La synchronisation iCloud est indisponible dans cette version."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud同期には、署名済みのTinycastリリースビルドが必要です。"
+            "value" : "このビルドではiCloud同期を利用できません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 동기화에는 서명된 Tinycast 릴리스 빌드가 필요합니다."
+            "value" : "이 빌드에서는 iCloud 동기화를 사용할 수 없습니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Sincronização com o iCloud requer uma versão assinada do Tinycast."
+            "value" : "A sincronização com o iCloud não está disponível nesta compilação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для синхронизации iCloud нужна подписанная сборка Tinycast."
+            "value" : "В этой сборке синхронизация с iCloud недоступна."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 同步需要已签名的 Tinycast 发布版本。"
+            "value" : "此构建版本不支持 iCloud 同步。"
           }
         }
       }

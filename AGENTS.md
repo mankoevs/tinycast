@@ -1,5 +1,8 @@
 # Tinycast
 
+The `sequoia` branch is a macOS 15+ fork. Follow [AGNETS.md](AGNETS.md) for its deployment target,
+build, and compatibility decisions.
+
 A native macOS menu-bar launcher: fuzzy app launcher, global and per-app hotkeys, a text/image
 clipboard history, an inline calculator, a floating note, snippets, quicklinks, window management
 and an emoji picker. It also **runs Raycast extensions** natively, in JavaScriptCore.
@@ -8,7 +11,7 @@ dependencies.
 
 ## Posture: modern-first, always
 
-**Tinycast supports macOS 26 and later, with macOS 27 strongly preferred.** Swift 6+ with complete
+Upstream supports macOS 26 and later. Swift 6+ with complete
 strict concurrency is required. Prefer the latest Swift patterns and modern Apple APIs.
 
 Prefer current APIs and language features:
@@ -26,8 +29,8 @@ Prefer current APIs and language features:
 - **A deprecated API is a defect**, not a warning to live with.
 - **Verify API and language-feature availability** against the SDK and compiler used by the build
   and CI. Use direct availability checks where macOS 27+ APIs require them to preserve macOS 26 support.
-- **No compatibility layers, legacy workarounds or obsolete patterns.** No support below macOS 26 or
-  speculative fallbacks. Keep the implementation direct. Migration code lives only in
+- Keep macOS 15 compatibility local to the feature or system API that needs it. Keep the implementation
+  direct. Migration code lives only in
   `Tinycast/Migrations/` and is deleted after one stable release ([migrations.md](docs/migrations.md)).
 
 Carbon is a deliberate capability-gap dependency rather than inertia: nothing modern registers a

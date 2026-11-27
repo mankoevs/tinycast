@@ -3,6 +3,9 @@
 The local loop: set up, build, run, regenerate. Shipping a build is [release.md](release.md);
 verifying a change is [testing.md](testing.md).
 
+For the Sequoia fork, use the local Release build in the [fork README](../README.md#install).
+The requirements and signing steps below describe the upstream release process.
+
 ## Requirements
 
 - macOS 26 or later (Liquid Glass).

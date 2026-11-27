@@ -3,6 +3,11 @@ import Network
 
 @MainActor
 final class OpenCodeMCPBridge {
+    static var isAvailable: Bool {
+        if #available(macOS 26, *) { return true }
+        return false
+    }
+
     private let session: AIToolSession
     private let event: (AIStreamEvent) -> Void
     private let failure: (String) -> Void
@@ -27,6 +32,7 @@ final class OpenCodeMCPBridge {
 
     isolated deinit { task?.cancel() }
 
+    @available(macOS 26, *)
     func start() async throws -> String {
         let listener = try NetworkListener(
             using: .parameters { TCP() }
@@ -85,6 +91,7 @@ final class OpenCodeMCPBridge {
         failure(error.localizedDescription)
     }
 
+    @available(macOS 26, *)
     private func receive(_ connection: NetworkConnection<TCP>) async {
         do {
             let body = try await withThrowingTaskGroup(of: Data.self) { group in
@@ -115,6 +122,7 @@ final class OpenCodeMCPBridge {
         let status: String
     }
 
+    @available(macOS 26, *)
     private func read(_ connection: NetworkConnection<TCP>) async throws -> Data {
         var bytes = Data()
         var bodyStart: Int?
@@ -260,6 +268,7 @@ final class OpenCodeMCPBridge {
         ])
     }
 
+    @available(macOS 26, *)
     private func send(
         _ connection: NetworkConnection<TCP>, status: String, body: Data?
     ) async throws {

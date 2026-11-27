@@ -115,12 +115,14 @@ struct MCPServerEditor: View {
                             TextField("URL", text: $url, prompt: Text(verbatim: "https://example.com/mcp"))
                                 .settingsEditorTextField()
                         }
-                        field("Authentication") {
-                            Picker("Authentication", selection: $usesOAuth) {
-                                Text("Header").tag(false)
-                                Text(verbatim: "OAuth").tag(true)
+                        if MCPOAuthListener.supportsBrowserSignIn || usesOAuth {
+                            field("Authentication") {
+                                Picker("Authentication", selection: $usesOAuth) {
+                                    Text("Header").tag(false)
+                                    Text(verbatim: "OAuth").tag(true)
+                                }
+                                .labelsHidden()
                             }
-                            .labelsHidden()
                         }
                         if usesOAuth {
                             oauthFields
@@ -250,9 +252,15 @@ struct MCPServerEditor: View {
                     switch authenticationStatus {
                     case .signedIn: Button("Sign Out", action: signOut).disabled(operation != nil)
                     case .signingIn: Button("Cancel", action: cancelOperation)
-                    default: Button("Sign In", action: signIn).disabled(operation != nil)
+                    default:
+                        if MCPOAuthListener.supportsBrowserSignIn {
+                            Button("Sign In", action: signIn).disabled(operation != nil)
+                        }
+
                     }
-                    Text(authenticationStatus.label)
+                    Text(MCPOAuthListener.supportsBrowserSignIn
+                        ? authenticationStatus.label
+                        : (MCPOAuth.Failure.requiresNewerOS.errorDescription ?? authenticationStatus.label))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }

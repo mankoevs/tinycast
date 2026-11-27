@@ -744,7 +744,7 @@ final class AppCore {
         return try AIProviderFactory.make(
             selection: selection, settings: aiSettings, subscription: chatGPTSubscription,
             installedAI: installedAI,
-            guardrails: .permissiveContentTransformations)
+            allowsContentTransformations: true)
     }
 
     // MARK: - Feature switches

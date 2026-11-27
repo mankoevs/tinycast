@@ -69,7 +69,8 @@ extension PlanUsage {
             return nil
         }
         let resetsAt = object["resets_at"]?.stringValue.flatMap {
-            try? Date($0, strategy: Date.ISO8601FormatStyle())
+            (try? Date($0, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
+                ?? (try? Date($0, strategy: Date.ISO8601FormatStyle()))
         }
         return Window(
             id: id, title: title, usedPercent: used, duration: duration, resetsAt: resetsAt)

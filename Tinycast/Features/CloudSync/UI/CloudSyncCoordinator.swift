@@ -66,10 +66,15 @@ final class CloudSyncCoordinator {
 
     func applyEnabled() {
         guard isReady else { return }
+        guard CloudSyncAvailability.isEntitled else {
+            status = .unavailable(.unsignedBuild)
+            return
+        }
         if isEnabled { start() } else { stop(forgetting: true) }
     }
 
     func setEnabled(_ enabled: Bool) {
+        guard !enabled || CloudSyncAvailability.isEntitled else { return }
         stopReason = nil
         core.settings.iCloudSyncEnabled = enabled
     }
@@ -137,11 +142,6 @@ final class CloudSyncCoordinator {
 
     private func start() {
         guard session == nil, startTask == nil else { return }
-        guard CloudSyncAvailability.isEntitled else {
-            Self.logger.notice("Sync is unavailable: this build has no iCloud entitlement")
-            status = .unavailable(.unsignedBuild)
-            return
-        }
         status = .syncing(initial: store.state.ledger.isEmpty)
         observeAccount()
         let container = CloudSyncAvailability.container

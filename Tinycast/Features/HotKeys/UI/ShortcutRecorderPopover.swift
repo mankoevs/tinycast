@@ -68,8 +68,9 @@ struct ShortcutRecorderPopover: View {
                     Theme.Spacing.sm
                         + (placement.caretEdge == .top ? Theme.Size.calloutCaretHeight : 0))
         }
-        .glassEffect(
-            .regular, in: CalloutShape(caretEdge: placement.caretEdge, caretX: placement.caretX))
+        .frosted(
+            in: CalloutShape(caretEdge: placement.caretEdge, caretX: placement.caretX),
+            interactive: false)
     }
 
     private var state: State {

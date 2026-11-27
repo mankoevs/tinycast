@@ -37,7 +37,7 @@ struct ExtensionPickerList: View {
                 .padding(searchPlaceholder == nil ? metrics.spacing.sm : 0)
         }
         .frame(width: width ?? form.controlWidth)
-        .glassEffect(.regular, in: shape)
+        .extensionFrosted(in: shape)
         .clipShape(shape)
     }
 

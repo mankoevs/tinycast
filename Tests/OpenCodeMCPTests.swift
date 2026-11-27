@@ -4,6 +4,11 @@ import Foundation
 struct OpenCodeMCPTests {
     @MainActor
     static func main() async throws {
+        guard #available(macOS 26, *) else {
+            assert(!OpenCodeMCPBridge.isAvailable)
+            print("OpenCode MCP bridge disabled on this version of macOS")
+            return
+        }
         let tool = AITool(
             name: "mcp_test_echo", description: "Echo", parameters: .object(["type": .string("object")]),
             origin: "Test", title: "Echo")

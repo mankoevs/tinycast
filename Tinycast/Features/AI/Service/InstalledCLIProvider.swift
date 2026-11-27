@@ -85,7 +85,7 @@ private final class InstalledCLITurnRunner {
         self.effort = effort
         self.workspace = workspace
         self.toolServers = toolServers
-        self.toolSession = kind == .openCode ? toolSession : nil
+        self.toolSession = kind == .openCode && OpenCodeMCPBridge.isAvailable ? toolSession : nil
     }
 
     nonisolated func stream(_ request: AIRequest) -> AIProviderStream {
@@ -215,7 +215,7 @@ private final class InstalledCLITurnRunner {
         defer {
             if self.bridge !== bridge { bridge?.stop() }
         }
-        if let toolSession, !toolSession.tools.isEmpty {
+        if #available(macOS 26, *), let toolSession, !toolSession.tools.isEmpty {
             let connection = OpenCodeMCPBridge(session: toolSession) { event in
                 continuation.yield(event)
             } failure: { [weak self] message in

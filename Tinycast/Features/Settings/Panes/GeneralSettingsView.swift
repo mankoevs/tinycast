@@ -35,8 +35,11 @@ struct GeneralSettingsView: View {
                 }
                 Toggle(isOn: $settings.automaticallyCheckForUpdates) {
                     SettingsRowTitle(.generalGeneral, "Automatically check for updates")
-                    Text("You can still check for updates manually.")
+                    if core.updateCoordinator.updatesItself {
+                        Text("You can still check for updates manually.")
+                    }
                 }
+                .disabled(!core.updateCoordinator.updatesItself)
                 Picker(selection: $settings.popToRootTimeout) {
                     ForEach(PopToRootTimeout.allCases) { timeout in
                         Text(timeout.title).tag(timeout)

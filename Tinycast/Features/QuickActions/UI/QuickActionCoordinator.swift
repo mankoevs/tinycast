@@ -60,7 +60,9 @@ final class QuickActionCoordinator {
     }
 
     func applyEnabled() {
-        appIndex.setCommandsVisible(Self.launcherCommands, settings.quickActionsEnabled)
+        appIndex.setCommandsVisible(
+            Self.launcherCommands.subtracting([.translate]), settings.quickActionsEnabled)
+        appIndex.setCommandsVisible([.translate], settings.quickActionsEnabled && TextTranslator.isAvailable)
         applyCustomQuickActionsPresence()
         guard settings.quickActionsEnabled else {
             cancel()
@@ -182,7 +184,9 @@ final class QuickActionCoordinator {
     }
 
     func run(_ action: QuickAction) {
-        guard settings.quickActionsEnabled, running == nil else { return }
+        guard settings.quickActionsEnabled, running == nil,
+            !action.usesTranslationFramework || TextTranslator.isAvailable
+        else { return }
         let source =
             paletteCoordinator.isVisible
             ? InjectionTarget.behindPalette(
@@ -387,7 +391,7 @@ final class QuickActionCoordinator {
     @ObservationIgnored private var languageLoad: Task<Void, Never>?
 
     func loadLanguages() {
-        guard offeredLanguages.isEmpty, languageLoad == nil else { return }
+        guard TextTranslator.isAvailable, offeredLanguages.isEmpty, languageLoad == nil else { return }
         languageLoad = Task { [weak self] in
             let languages = await TextTranslator.supportedLanguages()
             self?.offeredLanguages = languages

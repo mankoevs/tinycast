@@ -463,7 +463,7 @@ final class AIChatCoordinator {
             let entry = core.installedAI.status(for: .openCode).models.first { $0.id == model }
             return AIModelCapabilities(
                 images: entry?.acceptsImages == true, documents: false, webSearch: false,
-                tools: entry?.supportsTools == true)
+                tools: OpenCodeMCPBridge.isAvailable && entry?.supportsTools == true)
         case .grok?, .cursor?:
             return .none
         case .api(let connection, let model, _)?:

@@ -13,6 +13,7 @@ enum MCPOAuth {
         case network
         case registration
         case listenerUnavailable
+        case requiresNewerOS
         case signInInProgress
         case timedOut
 
@@ -44,6 +45,8 @@ enum MCPOAuth {
             case .registration:
                 return String(
                     localized: "Client registration failed. Enter a registered client ID and try again.")
+            case .requiresNewerOS:
+                return String(localized: "MCP browser sign-in requires macOS 26 or later.")
             case .listenerUnavailable:
                 return String(
                     localized: """

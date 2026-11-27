@@ -25,7 +25,7 @@ struct CloudSyncSettingsView: View {
                             "Keep settings and content the same on every Mac signed in to your iCloud account."
                     )
                 }
-                .disabled(cloud.status == .unavailable(.unsignedBuild))
+                .disabled(!CloudSyncAvailability.isEntitled)
                 CloudSyncStatusLine(
                     status: cloud.status, stopReason: cloud.stopReason,
                     retry: { mainApp.send(.refreshICloudSync) })

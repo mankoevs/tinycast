@@ -3,20 +3,22 @@ import Foundation
 /// Mirrors the FoundationModels enum, which lives in `Service/` so this stays Foundation-only.
 enum AppleIntelligenceStatus: Equatable, Sendable {
     case available
+    case requiresNewerOS
     case deviceNotEligible
     case notEnabled
     case modelNotReady
 
     var isAvailable: Bool { self == .available }
 
-    /// False only when the hardware rules it out, so System Settings has nothing to offer.
-    var isSupported: Bool { self != .deviceNotEligible }
+    var isSupported: Bool { self != .deviceNotEligible && self != .requiresNewerOS }
 
     /// `nil` while the model can run, so a caller can treat it as the whole failure condition.
     var message: String? {
         switch self {
         case .available:
             return nil
+        case .requiresNewerOS:
+            return String(localized: "Apple Intelligence chat requires macOS 26 or later.")
         case .deviceNotEligible:
             return String(localized: "This Mac does not support Apple Intelligence.")
         case .notEnabled:

@@ -25,7 +25,11 @@ struct MCPOAuthTests {
     static func main() async {
         do {
             try pureRules()
-            try await listenerLifecycle()
+            if #available(macOS 26, *) {
+                try await listenerLifecycle()
+            } else {
+                expect(!MCPOAuthListener.supportsBrowserSignIn, "Sequoia disables browser sign-in")
+            }
             try await networkFlow()
         } catch { expect(false, "unexpected failure: \(error)") }
         print("\(passes) passed, \(failures) failed")
@@ -208,6 +212,7 @@ struct MCPOAuthTests {
         expect(oldSecrets.headerValue == "old" && oldSecrets.oauth == nil, "old secrets decode")
     }
 
+    @available(macOS 26, *)
     static func listenerLifecycle() async throws {
         let listener = MCPOAuthListener()
         try await listener.start(

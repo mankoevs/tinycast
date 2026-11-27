@@ -4,6 +4,11 @@ import Network
 @MainActor
 final class MCPOAuthListener {
     nonisolated static let redirectURI = "http://127.0.0.1:4962/callback"
+    static var supportsBrowserSignIn: Bool {
+        if #available(macOS 26, *) { return true }
+        return false
+    }
+
     private var task: Task<Void, Never>?
     private var ready: CheckedContinuation<Void, Error>?
     private var reply: CheckedContinuation<String, Error>?
@@ -12,6 +17,7 @@ final class MCPOAuthListener {
 
     isolated deinit { task?.cancel() }
 
+    @available(macOS 26, *)
     func start(
         state: String, issuer: String, requiresIssuer: Bool, timeout: Duration = .seconds(300)
     ) async throws {
@@ -71,6 +77,7 @@ final class MCPOAuthListener {
         task = nil
     }
 
+    @available(macOS 26, *)
     private func run(
         _ listener: NetworkListener<TCP>, state: String, issuer: String, requiresIssuer: Bool
     ) async throws {
@@ -88,6 +95,7 @@ final class MCPOAuthListener {
         }
     }
 
+    @available(macOS 26, *)
     private func read(
         _ connection: NetworkConnection<TCP>, state: String, issuer: String, requiresIssuer: Bool
     ) async throws {
@@ -134,6 +142,7 @@ final class MCPOAuthListener {
         if let outcome { self.finish(outcome) }
     }
 
+    @available(macOS 26, *)
     private func receive(
         _ connection: NetworkConnection<TCP>, state: String, issuer: String, requiresIssuer: Bool
     ) async {

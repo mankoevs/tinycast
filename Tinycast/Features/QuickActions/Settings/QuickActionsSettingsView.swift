@@ -48,7 +48,7 @@ struct QuickActionsSettingsView: View {
             Group {
                 actionsSection
                 modelSection
-                languageSection
+                if TextTranslator.isAvailable { languageSection }
             }
             .settingsEnabled(appSettings.quickActionsEnabled)
         }
@@ -90,7 +90,9 @@ struct QuickActionsSettingsView: View {
 
     private var actionsSection: some View {
         Section {
-            ForEach(BuiltInQuickAction.allCases, content: builtInRow)
+            ForEach(
+                BuiltInQuickAction.allCases.filter { !$0.usesTranslationFramework || TextTranslator.isAvailable },
+                content: builtInRow)
             ForEach(customActions.actions) { action in
                 SettingsRow(title: action.name, subtitle: subtitle(for: .custom(action))) {
                     SettingsSymbolTile(symbol: action.symbol, tint: SettingsTab.quickActions.tint)

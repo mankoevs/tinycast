@@ -204,12 +204,12 @@ enum OnboardingSetupPages {
                         .allowsHitTesting(false)
                 }
             }
-            .dropDestination(for: URL.self, isEnabled: !model.importing) { files, _ in
-                if files.count == 1, let file = files.first { model.selectFile(file) }
-            }
-            .dropConfiguration { DropConfiguration(operation: $0.itemsCount == 1 ? .copy : .forbidden) }
-            .onDropSessionUpdated { session in
-                targeted = session.itemsCount == 1 && (session.phase == .entering || session.phase == .active)
+            .dropDestination(for: URL.self) { files, _ in
+                guard !model.importing, files.count == 1, let file = files.first else { return false }
+                model.selectFile(file)
+                return true
+            } isTargeted: {
+                targeted = $0 && !model.importing
             }
         }
 

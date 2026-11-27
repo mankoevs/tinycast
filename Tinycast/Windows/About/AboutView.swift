@@ -82,7 +82,7 @@ struct AboutView: View {
                 }
                 Spacer(minLength: Theme.Spacing.lg)
                 Button("Check Now") { mainApp.send(.checkForUpdates) }
-                    .disabled(updates.isChecking)
+                    .disabled(!updates.updatesItself || updates.isChecking)
             }
             .padding(.vertical, Theme.Spacing.xs)
         }

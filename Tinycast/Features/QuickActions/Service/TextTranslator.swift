@@ -4,6 +4,11 @@ import Translation
 
 /// `TranslationError` is macOS 26.4 against a 26.0 floor, so failures stay plain `Error` here.
 enum TextTranslator {
+    static var isAvailable: Bool {
+        if #available(macOS 26, *) { return true }
+        return false
+    }
+
     enum Failure: LocalizedError, Equatable {
         case undetectableSource
         case unsupported
@@ -44,6 +49,7 @@ enum TextTranslator {
 
     /// Installed pairs only: a missing language is downloaded in System Settings, never from here.
     static func translate(_ text: String, to target: Locale.Language) async throws -> String {
+        guard #available(macOS 26, *) else { throw Failure.unsupported }
         guard let source = sourceLanguage(of: text) else { throw Failure.undetectableSource }
         guard !isSameLanguage(source, target) else { return text }
         let availability = LanguageAvailability()
@@ -71,6 +77,7 @@ enum TextTranslator {
         throw Failure.notInstalled(language: displayName(of: targetIsInstalled ? source : target))
     }
 
+    @available(macOS 26, *)
     private static func translate(
         _ text: String, from source: Locale.Language, to target: Locale.Language
     ) async throws -> String {

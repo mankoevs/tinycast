@@ -40,6 +40,7 @@ final class MCPOAuthManager {
     }
 
     func signIn(server: MCPServer, credentials: MCPOAuth.Credentials) async throws {
+        guard #available(macOS 26, *) else { throw MCPOAuth.Failure.requiresNewerOS }
         guard signingIn == nil else { throw MCPOAuth.Failure.signInInProgress }
         guard case .http(let url, _) = server.transport else { throw MCPOAuth.Failure.invalidMetadata }
         let revision = UUID()
