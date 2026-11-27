@@ -7,7 +7,6 @@ final class FallbackCoordinator {
     private let quicklinks: QuicklinkStore
     private let settings: AppSettings
     private let visibility: VisibilityStore
-    /// The five destinations a fallback hands its query to; nothing here is this type's own state.
     private unowned let core: AppCore
 
     init(
@@ -46,6 +45,7 @@ final class FallbackCoordinator {
         case .builtin(.searchFiles): core.fileSearchCoordinator.show(query: query)
         case .builtin(.runShellCommand): core.customCommandCoordinator.runShellCommand(query)
         case .builtin(.define): core.dictionaryCoordinator.show(term: query)
+        case .builtin(.newCodexChat): core.codexChatCoordinator.createChat(prompt: query)
         case .quicklink(let id): core.quicklinkCoordinator.openQuicklink(id: id, filling: query)
         }
     }
@@ -75,6 +75,7 @@ final class FallbackCoordinator {
         case .runShellCommand: return true
         // Settings › Commands is Define's only switch, so hiding the command there hides this too.
         case .define: return visibility.isVisible(CommandCatalog.makeEntry(.define))
+        case .newCodexChat: return core.codexChatCoordinator.isAvailable
         }
     }
 }

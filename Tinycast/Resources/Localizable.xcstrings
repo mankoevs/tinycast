@@ -33870,6 +33870,58 @@
         }
       }
     },
+    "Chat created. Open it from the Codex sidebar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Chat wurde erstellt. Öffne ihn in der Codex-Seitenleiste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat creado. Ábrelo en la barra lateral de Codex."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversation a été créée. Ouvrez-la depuis la barre latérale de Codex."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットを作成しました。Codexのサイドバーから開けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채팅을 만들었습니다. Codex 사이드바에서 여세요."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat criado. Abre-o na barra lateral do Codex."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чат создан. Откройте его в боковой панели Codex."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聊天已创建。请从 Codex 侧边栏打开。"
+          }
+        }
+      }
+    },
     "Chat history is unavailable" : {
       "localizations" : {
         "de" : {
@@ -38449,6 +38501,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codex API 密钥"
+          }
+        }
+      }
+    },
+    "Codex Mobile rejected the new chat request." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile hat die Anfrage für einen neuen Chat abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile rechazó la solicitud de un chat nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile a refusé la demande de nouvelle conversation."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobileが新規チャットのリクエストを拒否しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile에서 새 채팅 요청을 거부했습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Codex Mobile recusou o pedido de um novo chat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile отклонил запрос на создание чата."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex Mobile 拒绝了新建聊天请求。"
           }
         }
       }
@@ -43942,6 +44046,58 @@
         }
       }
     },
+    "Could not confirm the new chat. Check Codex before trying again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der neue Chat konnte nicht bestätigt werden. Prüfe Codex vor einem neuen Versuch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo confirmar el chat nuevo. Comprueba Codex antes de volver a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de confirmer la création de la conversation. Vérifiez Codex avant de réessayer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新規チャットを確認できませんでした。再試行する前にCodexを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 채팅을 확인할 수 없습니다. 다시 시도하기 전에 Codex를 확인하세요."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível confirmar o novo chat. Verifica o Codex antes de tentar novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить создание чата. Проверьте Codex перед повторной попыткой."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法确认新聊天。请先检查 Codex，再重试。"
+          }
+        }
+      }
+    },
     "Could not refresh" : {
       "localizations" : {
         "de" : {
@@ -46956,6 +47112,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建时间"
+          }
+        }
+      }
+    },
+    "Creating Codex chat…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex-Chat wird erstellt…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando chat de Codex…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création de la conversation Codex…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codexのチャットを作成中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex 채팅 생성 중…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A criar chat do Codex…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создаётся чат Codex…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在创建 Codex 聊天…"
           }
         }
       }
@@ -55519,6 +55727,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "输入 URL…"
+          }
+        }
+      }
+    },
+    "Enter a Codex prompt with at most 20,000 characters." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine Codex-Anfrage mit höchstens 20.000 Zeichen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un mensaje para Codex de hasta 20 000 caracteres."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un message pour Codex de 20 000 caractères au maximum."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codexへの入力は20,000文字以内にしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codex 프롬프트를 최대 20,000자로 입력하세요."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduz um pedido para o Codex com até 20 000 caracteres."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите запрос для Codex длиной до 20 000 символов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入不超过 20,000 个字符的 Codex 提示词。"
           }
         }
       }
@@ -82951,6 +83211,9 @@
           }
         }
       }
+    },
+    "New Codex chat" : {
+      "shouldTranslate" : false
     },
     "New Custom Size" : {
       "localizations" : {
@@ -127607,6 +127870,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法存储该布局。"
+          }
+        }
+      }
+    },
+    "The local Codex Mobile adapter is unavailable." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der lokale Codex Mobile-Adapter ist nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El adaptador local de Codex Mobile no está disponible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’adaptateur local Codex Mobile est indisponible."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルのCodex Mobileアダプターを利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 Codex Mobile 어댑터를 사용할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O adaptador local do Codex Mobile está indisponível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальный адаптер Codex Mobile недоступен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地 Codex Mobile 适配器不可用。"
           }
         }
       }

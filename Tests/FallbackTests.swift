@@ -50,6 +50,10 @@ struct FallbackTests {
         let ids = Set(Fallback.Builtin.allCases.map { Fallback.builtin($0).id })
         check("built-in ids are distinct", ids.count == Fallback.Builtin.allCases.count)
 
+        let newChat = Fallback.builtin(.newCodexChat)
+        check("Codex chat requires a query", Fallback.Builtin.newCodexChat.command.isQueryDriven)
+        check("Codex chat is named exactly as in the launcher", newChat.openVerb == "New Codex chat")
+
         // A command with no fallback of its own must not resolve to one.
         check("a plain command is not a fallback", Fallback(id: CommandID.about.rawValue) == nil)
         check("nonsense is not a fallback", Fallback(id: "banana") == nil)

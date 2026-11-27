@@ -22,6 +22,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case createCustomCommand = "command:create-custom-command"
     case searchCustomCommands = "command:search-custom-commands"
     case define = "command:define"
+    case newCodexChat = "command:new-codex-chat"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -99,6 +100,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .createCustomCommand: return "Create Custom Command"
         case .searchCustomCommands: return "Search Custom Commands"
         case .define: return "Define Word"
+        case .newCodexChat: return "New Codex chat"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -149,6 +151,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .openInBrowser: return "globe"
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
+        case .newCodexChat: return "plus.bubble.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -182,7 +185,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
 
     var tint: IconTint {
         switch self {
-        case .quickAI, .aiChat: return .purple
+        case .quickAI, .aiChat, .newCodexChat: return .purple
         case .fixGrammar, .rewrite, .translate, .summarize, .clipboardHistory, .pasteSequentially:
             return .indigo
         case .calculatorHistory, .checkForUpdates: return .green
@@ -249,7 +252,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
 
     /// Query-driven: the typed text is their input, so they are built where offered, never listed.
     var isQueryDriven: Bool {
-        self == .openInBrowser || self == .runShellCommand
+        self == .openInBrowser || self == .runShellCommand || self == .newCodexChat
     }
 
     /// A chord carries no query, and none should be able to terminate the app outright.

@@ -51,6 +51,10 @@ On Sequoia the app uses system blur in place of Liquid Glass. Apple Intelligence
 Translate command, browser sign-in for MCP, and MCP tools in OpenCode require macOS 26.
 Local builds have automatic updates and iCloud Sync disabled.
 
+With the local Codex Mobile adapter and Codex Desktop available, type a prompt in the launcher and
+choose **New Codex chat** under **Use … with**. The adapter sends it as the first message in a new
+chat outside any project, then Tinycast opens that chat in Codex Desktop.
+
 ## Support
 
 Tinycast is free and stays free. If it earns a place on your Mac, consider supporting its
